@@ -47,7 +47,6 @@
     --accent-dim:    #261D0D;
     --accent-border: #8C6228;
     --chrome:        #181714;
-
     --critical:      #E05A4B;
     --critical-bg:   #261412;
     --critical-rule: #C03A2F;
@@ -152,11 +151,7 @@ body {
   color: var(--text-2);
   white-space: nowrap;
 }
-
-.chrome-logo em {
-  font-style: normal;
-  color: var(--accent);
-}
+.chrome-logo em { font-style: normal; color: var(--accent); }
 
 .chrome-rule { width: 1px; height: 18px; background: var(--border); flex-shrink: 0; }
 
@@ -186,7 +181,6 @@ body {
   transition: background 0.12s, color 0.12s;
   white-space: nowrap;
 }
-
 .btn:hover { background: var(--surface-2); color: var(--text); }
 .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
@@ -195,56 +189,126 @@ body {
   color: #fff;
   border-color: transparent;
 }
-
 .btn-primary:hover { filter: brightness(1.08); background: var(--accent); color: #fff; }
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; filter: none; }
 
-/* ── Context strip ──────────────────────────────────────────────────────── */
-.context-strip {
-  background: var(--chrome);
+/* ── Upload panel ───────────────────────────────────────────────────────── */
+.upload-panel {
+  background: var(--surface);
   border-bottom: 1px solid var(--border);
-  padding: 9px 24px;
+  padding: 28px 24px;
   display: flex;
   align-items: center;
-  gap: 0;
+  gap: 24px;
   flex-wrap: wrap;
-  row-gap: 6px;
 }
 
-.ctx-item {
+.upload-drop {
+  flex: 1 1 340px;
+  border: 1.5px dashed var(--border);
+  border-radius: 4px;
+  padding: 22px 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+  position: relative;
+  min-height: 76px;
+}
+.upload-drop:hover,
+.upload-drop.dragover { border-color: var(--accent); background: var(--accent-dim); }
+
+.upload-drop input[type="file"] {
+  position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%;
+}
+
+.upload-icon {
+  font-size: 22px;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.upload-label {
   display: flex;
   flex-direction: column;
-  gap: 1px;
-  padding: 0 18px;
-  border-right: 1px solid var(--border);
+  gap: 3px;
 }
-
-.ctx-item:first-child { padding-left: 0; }
-.ctx-item:last-child  { border-right: none; }
-
-.ctx-label {
-  font-size: 9.5px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.09em;
+.upload-label strong {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+.upload-label span {
+  font-size: 11.5px;
   color: var(--text-3);
 }
 
-.ctx-value {
-  font-size: 12px;
+.upload-or {
+  font-size: 11px;
+  color: var(--text-3);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  flex-shrink: 0;
+}
+
+.upload-sample {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.upload-sample p {
+  font-size: 11.5px;
+  color: var(--text-3);
+  max-width: 200px;
+  line-height: 1.45;
+}
+
+/* ── Status bar ─────────────────────────────────────────────────────────── */
+.status-bar {
+  background: var(--accent-dim);
+  border-bottom: 1px solid var(--accent-border);
+  padding: 10px 24px;
+  display: none;
+  align-items: center;
+  gap: 12px;
+  font-size: 12.5px;
   color: var(--text-2);
 }
+.status-bar.visible { display: flex; }
+
+.status-spinner {
+  width: 14px; height: 14px;
+  border: 2px solid var(--accent-border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.status-msg { color: var(--text); }
+
+.status-bar.error-bar {
+  background: var(--critical-bg);
+  border-bottom-color: var(--critical-rule);
+}
+.status-bar.error-bar .status-msg { color: var(--critical); }
+.status-bar.error-bar .status-spinner { display: none; }
 
 /* ── KPI strip ──────────────────────────────────────────────────────────── */
 .kpi-strip {
   background: var(--surface);
   border-bottom: 1px solid var(--border);
   padding: 14px 24px;
-  display: flex;
+  display: none;
   gap: 0;
   flex-wrap: wrap;
   row-gap: 12px;
   align-items: stretch;
 }
+.kpi-strip.visible { display: flex; }
 
 .kpi {
   display: flex;
@@ -253,7 +317,6 @@ body {
   padding: 0 28px;
   border-right: 1px solid var(--border-light);
 }
-
 .kpi:first-child { padding-left: 0; }
 .kpi:last-child  { border-right: none; }
 
@@ -264,7 +327,6 @@ body {
   letter-spacing: 0.09em;
   color: var(--text-3);
 }
-
 .kpi-value {
   font-size: 22px;
   font-weight: 300;
@@ -273,21 +335,10 @@ body {
   color: var(--text);
   letter-spacing: -0.025em;
 }
-
-.kpi-value sup {
-  font-size: 12px;
-  font-weight: 400;
-  letter-spacing: 0;
-  vertical-align: middle;
-}
-
+.kpi-value sup { font-size: 12px; font-weight: 400; letter-spacing: 0; vertical-align: middle; }
 .kpi-value.warn { color: var(--warning); }
 .kpi-value.crit { color: var(--critical); }
-
-.kpi-sub {
-  font-size: 10.5px;
-  color: var(--text-3);
-}
+.kpi-sub { font-size: 10.5px; color: var(--text-3); }
 
 /* ── Main layout ────────────────────────────────────────────────────────── */
 .main {
@@ -296,13 +347,39 @@ body {
   padding: 36px 24px 80px;
 }
 
+/* ── Placeholder ────────────────────────────────────────────────────────── */
+.placeholder {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  padding: 60px 40px;
+  text-align: center;
+}
+.placeholder-icon { font-size: 32px; margin-bottom: 16px; opacity: 0.4; }
+.placeholder h2 {
+  font-family: Georgia, serif;
+  font-size: 18px;
+  font-weight: normal;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+.placeholder p {
+  font-size: 13px;
+  color: var(--text-3);
+  max-width: 44ch;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
 /* ── Brief document ─────────────────────────────────────────────────────── */
 .brief {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 2px;
   overflow: hidden;
+  display: none;
 }
+.brief.visible { display: block; }
 
 .brief-head {
   padding: 30px 40px 22px;
@@ -336,18 +413,14 @@ body {
   gap: 6px 14px;
   align-items: center;
 }
+.brief-meta-warn { color: var(--warning); font-weight: 500; }
 
-.brief-meta-warn {
-  color: var(--warning);
-  font-weight: 500;
-}
-
-/* ── Brief body ─────────────────────────────────────────────────────────── */
+/* ── Brief body (Claude-generated content) ──────────────────────────────── */
 .brief-body {
   padding: 30px 40px 36px;
 }
 
-.brief-body > p {
+.brief-body p {
   font-family: Georgia, "Times New Roman", serif;
   font-size: 15px;
   line-height: 1.78;
@@ -356,11 +429,9 @@ body {
   margin-bottom: 16px;
 }
 
-.brief-section {
-  margin-top: 34px;
-}
+.brief-body .brief-section { margin-top: 34px; }
 
-.section-label {
+.brief-body .section-head {
   font-family: system-ui, sans-serif;
   font-size: 9.5px;
   font-weight: 800;
@@ -372,19 +443,18 @@ body {
   border-bottom: 1px solid var(--border-light);
 }
 
-/* ── Anomaly blocks ─────────────────────────────────────────────────────── */
-.anomaly {
+/* anomaly cards from Claude */
+.brief-body .anomaly-card {
   border-left: 3px solid var(--border);
-  padding: 15px 18px 15px 18px;
+  padding: 15px 18px;
   margin-bottom: 20px;
   border-radius: 0 2px 2px 0;
 }
+.brief-body .anomaly-critical { border-left-color: var(--critical-rule); background: var(--critical-bg); }
+.brief-body .anomaly-warning  { border-left-color: var(--warning-rule);  background: var(--warning-bg); }
+.brief-body .anomaly-caution  { border-left-color: var(--caution-rule);  background: var(--caution-bg); }
 
-.anomaly.critical { border-left-color: var(--critical-rule); background: var(--critical-bg); }
-.anomaly.warning  { border-left-color: var(--warning-rule);  background: var(--warning-bg);  }
-.anomaly.caution  { border-left-color: var(--caution-rule);  background: var(--caution-bg);  }
-
-.anomaly-head {
+.brief-body .anomaly-header {
   display: flex;
   align-items: baseline;
   flex-wrap: wrap;
@@ -392,7 +462,7 @@ body {
   margin-bottom: 10px;
 }
 
-.anomaly-tag {
+.brief-body .anomaly-tag {
   font-family: system-ui, sans-serif;
   font-size: 9.5px;
   font-weight: 800;
@@ -402,12 +472,11 @@ body {
   border-radius: 2px;
   flex-shrink: 0;
 }
+.brief-body .tag-critical { background: var(--critical); color: #fff; }
+.brief-body .tag-warning  { background: var(--warning);  color: #fff; }
+.brief-body .tag-caution  { background: var(--caution);  color: #fff; }
 
-.anomaly.critical .anomaly-tag { background: var(--critical); color: #fff; }
-.anomaly.warning  .anomaly-tag { background: var(--warning);  color: #fff; }
-.anomaly.caution  .anomaly-tag { background: var(--caution);  color: #fff; }
-
-.anomaly-title {
+.brief-body .anomaly-title {
   font-family: Georgia, serif;
   font-size: 15px;
   font-weight: bold;
@@ -415,7 +484,7 @@ body {
   line-height: 1.3;
 }
 
-.anomaly p {
+.brief-body .anomaly-body {
   font-family: Georgia, serif;
   font-size: 14px;
   line-height: 1.7;
@@ -424,51 +493,35 @@ body {
   margin-bottom: 10px;
 }
 
-.anomaly p:last-of-type { margin-bottom: 0; }
-
-.anomaly-action {
+.brief-body .action-list {
+  margin: 12px 0 0 18px;
   display: flex;
+  flex-direction: column;
   gap: 8px;
-  align-items: flex-start;
-  margin-top: 13px;
-  padding-top: 12px;
-  border-top: 1px solid var(--border-light);
+}
+.brief-body .action-list li {
+  font-family: Georgia, serif;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--text);
+}
+
+/* trace toggle button */
+.trace-toggle {
   font-family: system-ui, sans-serif;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 500;
-  color: var(--text-2);
-  line-height: 1.55;
-}
-
-.anomaly-action::before {
-  content: "→";
   color: var(--accent);
-  font-size: 13px;
-  flex-shrink: 0;
-  margin-top: 1px;
-}
-
-/* ── Traceable figures ──────────────────────────────────────────────────── */
-.tref {
-  border-bottom: 1.5px dotted var(--accent-border);
+  background: none;
+  border: none;
+  padding: 4px 0;
   cursor: pointer;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-  transition: color 0.1s, border-bottom-color 0.1s;
+  letter-spacing: 0.01em;
+  margin-top: 6px;
+  display: inline-block;
 }
-
-.tref:hover { color: var(--accent); border-bottom-style: solid; }
-
-.tref sup {
-  font-family: system-ui, sans-serif;
-  font-size: 8.5px;
-  color: var(--accent);
-  margin-left: 1px;
-  font-variant-numeric: normal;
-  transition: opacity 0.1s;
-}
-
-.tref[aria-expanded="true"] { color: var(--accent); border-bottom-style: solid; }
+.trace-toggle:hover { text-decoration: underline; }
+.trace-toggle:focus-visible { outline: 2px solid var(--accent); border-radius: 2px; }
 
 /* ── Trace containers ───────────────────────────────────────────────────── */
 .trace-wrap {
@@ -476,8 +529,7 @@ body {
   max-height: 0;
   transition: max-height 0.28s ease;
 }
-
-.trace-wrap.open { max-height: 700px; }
+.trace-wrap.open { max-height: 800px; }
 
 .trace-inner {
   margin: 10px 0 6px;
@@ -494,7 +546,6 @@ table.trace {
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
-
 table.trace th {
   padding: 6px 11px;
   text-align: left;
@@ -506,25 +557,13 @@ table.trace th {
   background: var(--surface-2);
   border-bottom: 1px solid var(--border);
 }
-
 table.trace td {
   padding: 6px 11px;
   border-bottom: 1px solid var(--border-light);
   color: var(--text-2);
 }
-
 table.trace tr:last-child td { border-bottom: none; }
-
-table.trace tr.total td {
-  font-weight: 600;
-  color: var(--text);
-  background: var(--surface-2);
-  border-top: 1px solid var(--border);
-  border-bottom: none;
-}
-
-table.trace th.r,
-table.trace td.r { text-align: right; }
+table.trace th.r, table.trace td.r { text-align: right; }
 
 .trace-caption {
   font-family: system-ui, sans-serif;
@@ -532,83 +571,6 @@ table.trace td.r { text-align: right; }
   color: var(--text-3);
   margin-top: 5px;
   line-height: 1.4;
-}
-
-/* ── Exception summary table ────────────────────────────────────────────── */
-.exc-block {
-  margin-top: 36px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 2px;
-  overflow: hidden;
-}
-
-.exc-head {
-  padding: 18px 24px 14px;
-  border-bottom: 1px solid var(--border-light);
-}
-
-.exc-head h2 {
-  font-family: Georgia, serif;
-  font-size: 16px;
-  font-weight: normal;
-  color: var(--text);
-  margin-bottom: 3px;
-}
-
-.exc-head p {
-  font-size: 12px;
-  color: var(--text-3);
-}
-
-.exc-wrap { overflow-x: auto; }
-
-table.exc {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 12.5px;
-  font-variant-numeric: tabular-nums;
-}
-
-table.exc th {
-  padding: 8px 16px;
-  text-align: left;
-  font-size: 9.5px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--text-3);
-  background: var(--surface-2);
-  border-bottom: 1px solid var(--border);
-  white-space: nowrap;
-}
-
-table.exc td {
-  padding: 11px 16px;
-  border-bottom: 1px solid var(--border-light);
-  color: var(--text-2);
-  vertical-align: top;
-}
-
-table.exc tr:last-child td { border-bottom: none; }
-table.exc td.r { text-align: right; }
-
-.hold-badge {
-  display: inline-block;
-  font-size: 10px;
-  font-weight: 700;
-  padding: 2px 6px;
-  border-radius: 2px;
-  background: var(--on-hold-bg);
-  color: var(--on-hold);
-  letter-spacing: 0.04em;
-}
-
-.fix-text {
-  font-size: 11.5px;
-  color: var(--caution);
-  font-weight: 500;
-  line-height: 1.45;
 }
 
 /* ── About strip ────────────────────────────────────────────────────────── */
@@ -622,21 +584,10 @@ table.exc td.r { text-align: right; }
   gap: 14px;
   align-items: flex-start;
 }
-
-.about-icon {
-  font-size: 15px;
-  flex-shrink: 0;
-  margin-top: 2px;
-  opacity: 0.7;
-}
-
-.about p {
-  font-size: 12.5px;
-  color: var(--text-2);
-  line-height: 1.65;
-}
-
+.about-icon { font-size: 15px; flex-shrink: 0; margin-top: 2px; opacity: 0.7; }
+.about p { font-size: 12.5px; color: var(--text-2); line-height: 1.65; }
 .about strong { color: var(--text); font-weight: 600; }
+.about.hidden { display: none; }
 </style>
 </head>
 <body>
@@ -647,358 +598,343 @@ table.exc td.r { text-align: right; }
   <div class="chrome-rule"></div>
   <span class="chrome-title">AP Insight Brief Generator</span>
   <div class="chrome-actions">
-    <button class="btn">Export PDF</button>
-    <button class="btn btn-primary">↺ Re-run Analysis</button>
+    <button class="btn" id="btn-reset" style="display:none" onclick="resetUI()">← New Analysis</button>
+    <button class="btn btn-primary" id="btn-export" style="display:none" onclick="window.print()">Export PDF</button>
   </div>
 </header>
 
-<!-- ── Context strip ───────────────────────────────────────────────────── -->
-<div class="context-strip">
-  <div class="ctx-item">
-    <span class="ctx-label">Data Source</span>
-    <span class="ctx-value">Yardi Invoice Register</span>
-  </div>
-  <div class="ctx-item">
-    <span class="ctx-label">Analysis Period</span>
-    <span class="ctx-value">June 2026 (13-month trailing)</span>
-  </div>
-  <div class="ctx-item">
-    <span class="ctx-label">Scope</span>
-    <span class="ctx-value">Full Portfolio — 42 properties</span>
-  </div>
-  <div class="ctx-item">
-    <span class="ctx-label">Inputs</span>
-    <span class="ctx-value">Invoice Register + Yardi Budget</span>
-  </div>
-  <div class="ctx-item">
-    <span class="ctx-label">Export Date</span>
-    <span class="ctx-value">Jul 18, 2026 · 9:14 AM</span>
+<!-- ── Upload panel ─────────────────────────────────────────────────────── -->
+<div class="upload-panel" id="upload-panel">
+  <label class="upload-drop" id="upload-drop">
+    <input type="file" id="file-input" accept=".xlsx,.xls,.csv" onchange="handleFileSelect(this)">
+    <div class="upload-icon">📋</div>
+    <div class="upload-label">
+      <strong>Upload Yardi Invoice Register</strong>
+      <span>Drag &amp; drop or click to browse — .xlsx, .xls, or .csv</span>
+    </div>
+  </label>
+
+  <div class="upload-or">or</div>
+
+  <div class="upload-sample">
+    <button class="btn btn-primary" onclick="runSample()">Run on Sample Data</button>
+    <p>Analyze a pre-generated Yardi export with planted anomalies.</p>
   </div>
 </div>
 
-<!-- ── KPI strip ───────────────────────────────────────────────────────── -->
-<div class="kpi-strip">
+<!-- ── Status bar ───────────────────────────────────────────────────────── -->
+<div class="status-bar" id="status-bar">
+  <div class="status-spinner" id="status-spinner"></div>
+  <span class="status-msg" id="status-msg">Initializing…</span>
+</div>
+
+<!-- ── KPI strip ────────────────────────────────────────────────────────── -->
+<div class="kpi-strip" id="kpi-strip">
   <div class="kpi">
     <span class="kpi-label">Total Invoices</span>
-    <div class="kpi-value">3,847</div>
-    <span class="kpi-sub">+214 vs. May 2026</span>
+    <div class="kpi-value" id="kpi-invoices">—</div>
+    <span class="kpi-sub" id="kpi-invoices-sub"></span>
   </div>
   <div class="kpi">
     <span class="kpi-label">Total Spend</span>
-    <div class="kpi-value">$18.4M</div>
-    <span class="kpi-sub">+$2.1M vs. prior month</span>
+    <div class="kpi-value" id="kpi-spend">—</div>
+    <span class="kpi-sub" id="kpi-period"></span>
   </div>
   <div class="kpi">
-    <span class="kpi-label">Unique Vendors</span>
-    <div class="kpi-value">127</div>
-    <span class="kpi-sub">Across all properties</span>
+    <span class="kpi-label">Properties</span>
+    <div class="kpi-value" id="kpi-props">—</div>
+    <span class="kpi-sub" id="kpi-vendors-sub"></span>
   </div>
   <div class="kpi">
-    <span class="kpi-label">On Hold</span>
-    <div class="kpi-value warn">23</div>
-    <span class="kpi-sub">$341K pending</span>
-  </div>
-  <div class="kpi">
-    <span class="kpi-label">Avg Approval</span>
-    <div class="kpi-value">8.3 <sup>days</sup></div>
-    <span class="kpi-sub">Portfolio avg, excl. outliers</span>
-  </div>
-  <div class="kpi">
-    <span class="kpi-label">Budget Variance</span>
-    <div class="kpi-value crit">+6.2%</div>
-    <span class="kpi-sub">vs. June OpEx budget</span>
+    <span class="kpi-label">Anomalies Found</span>
+    <div class="kpi-value" id="kpi-anomalies">—</div>
+    <span class="kpi-sub">Requiring review</span>
   </div>
 </div>
 
-<!-- ── Main ────────────────────────────────────────────────────────────── -->
+<!-- ── Main ─────────────────────────────────────────────────────────────── -->
 <main class="main">
 
-  <!-- THE BRIEF ─────────────────────────────────────────────────────────── -->
-  <div class="brief">
+  <!-- Placeholder -->
+  <div class="placeholder" id="placeholder">
+    <div class="placeholder-icon">📊</div>
+    <h2>Upload an Invoice Register to generate a brief</h2>
+    <p>The analysis pipeline reads your Yardi export, computes spend anomalies, duplicate invoices, and on-hold clusters, then writes a controller-facing narrative with every figure traceable back to source rows.</p>
+  </div>
 
+  <!-- Brief (populated dynamically) -->
+  <div class="brief" id="brief">
     <div class="brief-head">
       <div class="brief-eyebrow">Controller Brief</div>
-      <h1 class="brief-title">AP Insight Brief — June 2026 Close</h1>
+      <h1 class="brief-title" id="brief-title">AP Insight Brief</h1>
       <div class="brief-meta">
-        <span>Generated Jul 22, 2026</span>
+        <span id="brief-date"></span>
         <span>·</span>
         <span>Rudin Management · Full Portfolio</span>
-        <span>·</span>
-        <span>13-month trailing analysis</span>
         <span>·</span>
         <span class="brief-meta-warn">Advisory only — verify before action</span>
       </div>
     </div>
+    <div class="brief-body" id="brief-body">
+      <!-- Claude-generated HTML injected here -->
+    </div>
+  </div>
 
-    <div class="brief-body">
-
-      <p>June 2026 portfolio spend totaled <span class="tref" data-t="spend-total" role="button" tabindex="0" aria-expanded="false" onclick="toggleTrace(this)">$18,412,340<sup>↗</sup></span> against a June operating budget of $17,330,000, a variance of $1,082,340 (+6.2%). The overage is not broadly distributed: three items identified below account for <strong>$871,910 of that gap</strong>. The remaining variance falls within normal seasonal range for utilities and landscaping and requires no specific action.</p>
-
-      <!-- trace: spend-total -->
-      <div class="trace-wrap" id="tw-spend-total">
-        <div class="trace-inner">
-          <table class="trace">
-            <thead>
-              <tr>
-                <th>GL Code</th><th>Category</th><th class="r">Invoices</th><th class="r">Spend</th><th class="r">% of Total</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td>6200</td><td>Repairs &amp; Maintenance</td><td class="r">842</td><td class="r">$5,814,220</td><td class="r">31.6%</td></tr>
-              <tr><td>5100</td><td>Utilities</td><td class="r">1,104</td><td class="r">$4,102,880</td><td class="r">22.3%</td></tr>
-              <tr><td>1800</td><td>Capital Improvements</td><td class="r">183</td><td class="r">$3,940,100</td><td class="r">21.4%</td></tr>
-              <tr><td>7100</td><td>Legal &amp; Professional</td><td class="r">214</td><td class="r">$1,887,440</td><td class="r">10.2%</td></tr>
-              <tr><td>6400</td><td>Janitorial &amp; Cleaning</td><td class="r">619</td><td class="r">$1,244,800</td><td class="r">6.8%</td></tr>
-              <tr><td>Other</td><td>17 additional GL codes</td><td class="r">885</td><td class="r">$1,422,900</td><td class="r">7.7%</td></tr>
-              <tr class="total"><td colspan="2">Total</td><td class="r">3,847</td><td class="r">$18,412,340</td><td class="r">100.0%</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="trace-caption">Source: Yardi Invoice Register, Jun 1–30 2026 · All 42 properties</p>
-      </div>
-
-      <!-- ANOMALIES ───────────────────────────────────────────────────── -->
-      <div class="brief-section">
-        <div class="section-label">Three Anomalies Requiring Attention</div>
-
-        <!-- ANOMALY 1 ─────────────────────────────────────────────────── -->
-        <div class="anomaly critical">
-          <div class="anomaly-head">
-            <span class="anomaly-tag">Critical</span>
-            <span class="anomaly-title">JRM Construction spend spike — 345 Park Ave</span>
-          </div>
-
-          <p>JRM Construction Management posted <span class="tref" data-t="jrm-invoices" role="button" tabindex="0" aria-expanded="false" onclick="toggleTrace(this)">$847,230 across four invoices<sup>↗</sup></span> at 345 Park Ave in June, all coded to GL 6200 (Repairs &amp; Maintenance). The trailing 12-month average for JRM at this property is <span class="tref" data-t="jrm-trailing" role="button" tabindex="0" aria-expanded="false" onclick="toggleTrace(this)">$89,400/month<sup>↗</sup></span> — a <strong>9.5× spike</strong> that directly drives the June GL 6200 budget overrun.</p>
-
-          <p>All four invoice descriptions reference HVAC equipment replacement across floors 12F–15F and the chiller room. This work is consistent with the HVAC capital project approved in the <span class="tref" data-t="jrm-capbudget" role="button" tabindex="0" aria-expanded="false" onclick="toggleTrace(this)">April 2026 capital budget at $920,000<sup>↗</sup></span>. The most likely cause is a GL coding error: these invoices should be GL 1800 (Capital Improvements), not GL 6200. Reclassifying them removes $847,230 from the operating variance and brings June to +0.2% vs. budget.</p>
-
-          <div class="anomaly-action">Recode invoices JRM-4411 through JRM-4414 from GL 6200 to GL 1800; confirm against the April capital project approval record before posting.</div>
-
-          <!-- trace: jrm-invoices -->
-          <div class="trace-wrap" id="tw-jrm-invoices">
-            <div class="trace-inner">
-              <table class="trace">
-                <thead>
-                  <tr><th>Invoice #</th><th>Date</th><th>Property</th><th>GL</th><th>Description</th><th class="r">Amount</th></tr>
-                </thead>
-                <tbody>
-                  <tr><td>JRM-4411</td><td>Jun 3</td><td>345 Park Ave</td><td>6200</td><td>HVAC replacement — unit 12F</td><td class="r">$234,500</td></tr>
-                  <tr><td>JRM-4412</td><td>Jun 10</td><td>345 Park Ave</td><td>6200</td><td>HVAC replacement — units 14F/15F</td><td class="r">$312,180</td></tr>
-                  <tr><td>JRM-4413</td><td>Jun 18</td><td>345 Park Ave</td><td>6200</td><td>HVAC replacement — chiller room</td><td class="r">$189,750</td></tr>
-                  <tr><td>JRM-4414</td><td>Jun 24</td><td>345 Park Ave</td><td>6200</td><td>HVAC controls &amp; commissioning</td><td class="r">$110,800</td></tr>
-                  <tr class="total"><td colspan="5">Total</td><td class="r">$847,230</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <p class="trace-caption">Source: Invoice Register rows — vendor = "JRM Construction Management", property = "345 Park Ave", Jun 2026</p>
-          </div>
-
-          <!-- trace: jrm-trailing -->
-          <div class="trace-wrap" id="tw-jrm-trailing">
-            <div class="trace-inner">
-              <table class="trace">
-                <thead>
-                  <tr><th>Period</th><th class="r">JRM Spend</th><th>Description</th></tr>
-                </thead>
-                <tbody>
-                  <tr><td>Jun 2025</td><td class="r">$74,200</td><td>Lobby door repair</td></tr>
-                  <tr><td>Jul 2025</td><td class="r">$98,500</td><td>Roof drain replacement</td></tr>
-                  <tr><td>Aug 2025</td><td class="r">$81,300</td><td>General maintenance</td></tr>
-                  <tr><td>Sep 2025</td><td class="r">$67,800</td><td>Window caulking</td></tr>
-                  <tr><td>Oct 2025</td><td class="r">$112,400</td><td>Elevator lobby tile repair</td></tr>
-                  <tr><td>Nov 2025</td><td class="r">$88,900</td><td>General maintenance</td></tr>
-                  <tr><td>Dec 2025</td><td class="r">$79,600</td><td>Year-end patching</td></tr>
-                  <tr><td>Jan 2026</td><td class="r">$95,100</td><td>Winter repairs</td></tr>
-                  <tr><td>Feb 2026</td><td class="r">$82,400</td><td>General maintenance</td></tr>
-                  <tr><td>Mar 2026</td><td class="r">$104,300</td><td>Sprinkler inspection prep</td></tr>
-                  <tr><td>Apr 2026</td><td class="r">$91,700</td><td>General maintenance</td></tr>
-                  <tr><td>May 2026</td><td class="r">$96,200</td><td>Plumbing repair</td></tr>
-                  <tr class="total"><td>12-Month Average</td><td class="r">$89,367</td><td>≈ $89,400 / month</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <p class="trace-caption">Source: Invoice Register trailing 12 months — vendor = "JRM Construction Management", property = "345 Park Ave"</p>
-          </div>
-
-          <!-- trace: jrm-capbudget -->
-          <div class="trace-wrap" id="tw-jrm-capbudget">
-            <div class="trace-inner">
-              <table class="trace">
-                <thead>
-                  <tr><th>Project</th><th>Property</th><th>Approved</th><th>GL</th><th class="r">Approved Budget</th><th class="r">Spent to Date</th><th class="r">Remaining</th></tr>
-                </thead>
-                <tbody>
-                  <tr><td>HVAC Floors 12–15 Replacement</td><td>345 Park Ave</td><td>Apr 14, 2026</td><td>1800</td><td class="r">$920,000</td><td class="r">$847,230</td><td class="r">$72,770</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <p class="trace-caption">Source: Yardi Capital Budget — 345 Park Ave, FY2026 approved projects</p>
-          </div>
-        </div>
-
-        <!-- ANOMALY 2 ─────────────────────────────────────────────────── -->
-        <div class="anomaly warning">
-          <div class="anomaly-head">
-            <span class="anomaly-tag">Warning</span>
-            <span class="anomaly-title">Possible duplicate payment — ConEdison, 80 Pine St</span>
-          </div>
-
-          <p>Two ConEdison invoices were paid for 80 Pine St within 48 hours of each other in June: invoice CE-2847 ($12,340, dated Jun 1, paid Jun 12 via check 48293) and invoice CE-2849 ($12,340, dated Jun 3, paid Jun 14 via check 48341). The amounts are <span class="tref" data-t="ced-dup" role="button" tabindex="0" aria-expanded="false" onclick="toggleTrace(this)">identical — $12,340 each<sup>↗</sup></span>, both coded GL 5100 (Utilities), with no service period difference noted on either invoice.</p>
-
-          <p>The combined June payment of $24,680 is $12,840 above the trailing 12-month monthly average of $11,840 for ConEdison at this property. No rate change, capital event, or occupancy shift at 80 Pine in June explains a utility doubling. The most likely cause: ConEdison reissued the invoice after the first was rejected or unacknowledged, and both were then processed independently by different approvers.</p>
-
-          <div class="anomaly-action">Pull the check register for checks 48293 and 48341; confirm with ConEdison whether CE-2847 and CE-2849 represent the same billing period. If confirmed duplicate, request a $12,340 credit memo.</div>
-
-          <!-- trace: ced-dup -->
-          <div class="trace-wrap" id="tw-ced-dup">
-            <div class="trace-inner">
-              <table class="trace">
-                <thead>
-                  <tr><th>Invoice #</th><th>Invoice Date</th><th>Property</th><th>GL</th><th class="r">Amount</th><th>Check #</th><th>Paid Date</th></tr>
-                </thead>
-                <tbody>
-                  <tr><td>CE-2847</td><td>Jun 1, 2026</td><td>80 Pine St</td><td>5100</td><td class="r">$12,340</td><td>48293</td><td>Jun 12, 2026</td></tr>
-                  <tr><td>CE-2849</td><td>Jun 3, 2026</td><td>80 Pine St</td><td>5100</td><td class="r">$12,340</td><td>48341</td><td>Jun 14, 2026</td></tr>
-                  <tr class="total"><td colspan="4">Combined paid</td><td class="r">$24,680</td><td colspan="2">vs. $11,840 monthly avg</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <p class="trace-caption">Source: Invoice Register + Check Register — vendor = "Consolidated Edison Co. of NY", property = "80 Pine St", Jun 2026</p>
-          </div>
-        </div>
-
-        <!-- ANOMALY 3 ─────────────────────────────────────────────────── -->
-        <div class="anomaly caution">
-          <div class="anomaly-head">
-            <span class="anomaly-tag">Attention</span>
-            <span class="anomaly-title">Approval-cycle stall — Otis Elevator, 80 Pine St &amp; 345 Park Ave</span>
-          </div>
-
-          <p>Seven Otis Elevator invoices totaling <span class="tref" data-t="otis-open" role="button" tabindex="0" aria-expanded="false" onclick="toggleTrace(this)">$32,900<sup>↗</sup></span> are currently in pending-approval status, averaging <strong>38 days</strong> since invoice date against a portfolio average of 8.3 days. Five of the seven are at 80 Pine St. The Otis approval workflow routes through building superintendent sign-off; the superintendent at 80 Pine has been on extended leave since June 4, with no backup routing configured.</p>
-
-          <p>No invoices have crossed their net-45 due date yet. Two will within the next 72 hours: OT-38291 (due Jul 19) and OT-38295 (due Jul 22, today). Late payment to Otis triggers a 1.5% monthly service charge under their standard contract terms.</p>
-
-          <div class="anomaly-action">Reassign approval routing at 80 Pine St to the assistant superintendent or property manager for the duration of the leave. Process OT-38291 and OT-38295 today to avoid late-payment charges.</div>
-
-          <!-- trace: otis-open -->
-          <div class="trace-wrap" id="tw-otis-open">
-            <div class="trace-inner">
-              <table class="trace">
-                <thead>
-                  <tr><th>Invoice #</th><th>Date</th><th>Property</th><th class="r">Days Pending</th><th>Due Date</th><th class="r">Amount</th></tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>OT-38291</td><td>Jun 4</td><td>80 Pine St</td>
-                    <td class="r" style="color:var(--critical);font-weight:600">48</td>
-                    <td style="color:var(--critical);font-weight:500">Jul 19 ⚠</td>
-                    <td class="r">$4,850</td>
-                  </tr>
-                  <tr>
-                    <td>OT-38295</td><td>Jun 7</td><td>345 Park Ave</td>
-                    <td class="r" style="color:var(--critical);font-weight:600">45</td>
-                    <td style="color:var(--critical);font-weight:500">Jul 22 ⚠</td>
-                    <td class="r">$3,200</td>
-                  </tr>
-                  <tr><td>OT-38301</td><td>Jun 11</td><td>80 Pine St</td><td class="r">41</td><td>Jul 26</td><td class="r">$7,650</td></tr>
-                  <tr><td>OT-38308</td><td>Jun 14</td><td>345 Park Ave</td><td class="r">38</td><td>Jul 29</td><td class="r">$2,100</td></tr>
-                  <tr><td>OT-38312</td><td>Jun 17</td><td>1675 Broadway</td><td class="r">35</td><td>Aug 1</td><td class="r">$4,950</td></tr>
-                  <tr><td>OT-38319</td><td>Jun 20</td><td>80 Pine St</td><td class="r">32</td><td>Aug 4</td><td class="r">$3,400</td></tr>
-                  <tr><td>OT-38325</td><td>Jun 24</td><td>80 Pine St</td><td class="r">28</td><td>Aug 8</td><td class="r">$6,750</td></tr>
-                  <tr class="total"><td colspan="3">Total open</td><td class="r">avg 38 days</td><td></td><td class="r">$32,900</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <p class="trace-caption">Source: Invoice Register + approval workflow — vendor = "Otis Elevator Company", status = "Pending Approval", as of Jul 22, 2026</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- RECURRING EXCEPTIONS ─────────────────────────────────────────── -->
-      <div class="brief-section">
-        <div class="section-label">Recurring Exception Patterns</div>
-
-        <p>Two GL codes account for <span class="tref" data-t="exc-pattern" role="button" tabindex="0" aria-expanded="false" onclick="toggleTrace(this)">89 of the 114 hold events<sup>↗</sup></span> recorded over the trailing 12 months. The repetition of the same hold reason across properties and periods indicates a process gap rather than one-off errors.</p>
-
-        <!-- trace: exc-pattern -->
-        <div class="trace-wrap" id="tw-exc-pattern">
-          <div class="trace-inner">
-            <table class="trace">
-              <thead>
-                <tr><th>GL</th><th>Category</th><th class="r">Holds (12 mo)</th><th>Most Common Reason</th><th>Properties</th></tr>
-              </thead>
-              <tbody>
-                <tr><td>6200</td><td>Repairs &amp; Maintenance</td><td class="r">68</td><td>Missing purchase order</td><td>7 of 42</td></tr>
-                <tr><td>7100</td><td>Legal &amp; Professional</td><td class="r">21</td><td>Contract not on file</td><td>4 of 42</td></tr>
-                <tr><td>Other</td><td>15 additional GL codes</td><td class="r">25</td><td>Mixed</td><td>—</td></tr>
-                <tr class="total"><td colspan="2">Total</td><td class="r">114</td><td colspan="2"></td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="trace-caption">Source: Invoice Register — status = "On Hold", Jun 2025–Jun 2026, all properties</p>
-        </div>
-
-        <p style="margin-top:16px"><strong>GL 6200 — Repairs &amp; Maintenance:</strong> 68 holds concentrated at 7 properties, all citing missing purchase order. The pattern correlates with work ordered verbally or via email rather than through Yardi's work-order module. Suggested fix: require a Yardi PO number on all R&amp;M invoices above $5,000 as a condition of submission, implemented at the property level.</p>
-
-        <p><strong>GL 7100 — Legal &amp; Professional:</strong> 21 holds, predominantly law firms and consultants without an executed engagement letter on file. These cluster in March and September — audit season and fiscal year-end. Suggested fix: an annual contract-renewal workflow initiated by the controller each October, covering all professional services vendors active in the prior year.</p>
-      </div>
-
-      <!-- COST OPPORTUNITY ────────────────────────────────────────────── -->
-      <div class="brief-section">
-        <div class="section-label">Cost Opportunity</div>
-
-        <p>Otis Elevator billed <span class="tref" data-t="otis-portfolio" role="button" tabindex="0" aria-expanded="false" onclick="toggleTrace(this)">$284,200 across 23 Rudin properties<sup>↗</sup></span> in the trailing 12 months, all under individual building service contracts. At this aggregate volume, a portfolio-wide master agreement — standard for institutional real estate owners of similar scale — typically yields a 6–12% maintenance rate reduction and standardized emergency-response SLAs. The September contract renewal cycle is the natural entry point. Recommended: initiate a conversation with Otis's commercial accounts team before August to arrive at the table with leverage.</p>
-
-        <!-- trace: otis-portfolio -->
-        <div class="trace-wrap" id="tw-otis-portfolio">
-          <div class="trace-inner">
-            <table class="trace">
-              <thead>
-                <tr><th>Property</th><th class="r">Invoices (12 mo)</th><th class="r">Spend</th><th>Contract</th></tr>
-              </thead>
-              <tbody>
-                <tr><td>345 Park Ave</td><td class="r">18</td><td class="r">$48,300</td><td>Building contract</td></tr>
-                <tr><td>80 Pine St</td><td class="r">22</td><td class="r">$62,100</td><td>Building contract</td></tr>
-                <tr><td>1675 Broadway</td><td class="r">14</td><td class="r">$34,900</td><td>Building contract</td></tr>
-                <tr><td>110 Wall St</td><td class="r">11</td><td class="r">$28,400</td><td>Building contract</td></tr>
-                <tr><td>1 Battery Park Plaza</td><td class="r">9</td><td class="r">$22,100</td><td>Building contract</td></tr>
-                <tr><td>All other (18 properties)</td><td class="r">74</td><td class="r">$88,400</td><td>Building contracts</td></tr>
-                <tr class="total"><td>Portfolio total — 23 properties</td><td class="r">148</td><td class="r">$284,200</td><td>No portfolio agreement</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="trace-caption">Source: Invoice Register trailing 12 months — vendor = "Otis Elevator Company", all properties</p>
-        </div>
-      </div>
-
-    </div><!-- /brief-body -->
-  </div><!-- /brief -->
-
-  <!-- ABOUT STRIP ─────────────────────────────────────────────────────── -->
-  <div class="about">
+  <!-- About strip -->
+  <div class="about hidden" id="about">
     <div class="about-icon">ⓘ</div>
     <p>
-      <strong>How this brief is generated.</strong> Every number in this document was computed deterministically from the Yardi Invoice Register export. Claude writes the narrative over those computed results — it never produces or estimates a figure itself. Each underlined figure links back to the Invoice Register rows that produced it; click any to expand the source data inline. This brief is advisory: a controller should verify each finding before acting. Analysis reflects the export date shown above.
+      <strong>How this brief is generated.</strong> Every number in this document was computed
+      deterministically from the Yardi Invoice Register export. Claude writes the narrative over
+      those computed results — it never produces or estimates a figure itself. Each anomaly card
+      includes a "View source invoices" link that expands the Invoice Register rows that produced it.
+      This brief is advisory: a controller should verify each finding before acting.
     </p>
   </div>
 
 </main>
 
 <script>
-function toggleTrace(el) {
-  const key = el.dataset.t;
-  const wrap = document.getElementById('tw-' + key);
+// ── Utilities ──────────────────────────────────────────────────────────────
+
+function fmtMoney(n) {
+  if (n >= 1e6) return '$' + (n / 1e6).toFixed(1) + 'M';
+  if (n >= 1e3) return '$' + (n / 1e3).toFixed(0) + 'K';
+  return '$' + n.toFixed(0);
+}
+
+function fmtMoneyFull(n) {
+  return '$' + Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+// ── Drag-and-drop ──────────────────────────────────────────────────────────
+
+const drop = document.getElementById('upload-drop');
+drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('dragover'); });
+drop.addEventListener('dragleave', () => drop.classList.remove('dragover'));
+drop.addEventListener('drop', e => {
+  e.preventDefault();
+  drop.classList.remove('dragover');
+  const file = e.dataTransfer.files[0];
+  if (file) uploadFile(file);
+});
+
+function handleFileSelect(input) {
+  if (input.files[0]) uploadFile(input.files[0]);
+}
+
+// ── Upload & SSE ───────────────────────────────────────────────────────────
+
+function runSample() {
+  startStream('/analyze-sample', null);
+}
+
+function uploadFile(file) {
+  const form = new FormData();
+  form.append('file', file);
+  startStream('/analyze', form);
+}
+
+function startStream(url, formData) {
+  showLoading();
+
+  // Use fetch + ReadableStream to handle SSE manually (works with POST)
+  const init = formData
+    ? { method: 'POST', body: formData }
+    : { method: 'GET' };
+
+  fetch(url, init).then(res => {
+    if (!res.ok) {
+      showError('Server error: ' + res.status);
+      return;
+    }
+    const reader = res.body.getReader();
+    const decoder = new TextDecoder();
+    let buf = '';
+
+    function pump() {
+      reader.read().then(({ done, value }) => {
+        if (done) return;
+        buf += decoder.decode(value, { stream: true });
+        const parts = buf.split('\n\n');
+        buf = parts.pop(); // keep incomplete chunk
+        parts.forEach(parseSSE);
+        pump();
+      }).catch(err => showError('Stream error: ' + err.message));
+    }
+    pump();
+  }).catch(err => showError('Connection error: ' + err.message));
+}
+
+function parseSSE(chunk) {
+  const lines = chunk.split('\n');
+  let event = 'message', dataStr = '';
+  for (const line of lines) {
+    if (line.startsWith('event: ')) event = line.slice(7).trim();
+    else if (line.startsWith('data: ')) dataStr += line.slice(6);
+  }
+  if (!dataStr) return;
+  try {
+    const data = JSON.parse(dataStr);
+    if (event === 'status') onStatus(data.message);
+    else if (event === 'result') onResult(data);
+    else if (event === 'error') showError(data.message);
+  } catch (e) { /* partial chunk */ }
+}
+
+// ── UI state ───────────────────────────────────────────────────────────────
+
+function showLoading() {
+  document.getElementById('upload-panel').style.display = 'none';
+  document.getElementById('placeholder').style.display = 'none';
+  document.getElementById('brief').classList.remove('visible');
+  document.getElementById('about').classList.add('hidden');
+  document.getElementById('kpi-strip').classList.remove('visible');
+  setStatus('Connecting…', false);
+}
+
+function setStatus(msg, isError) {
+  const bar = document.getElementById('status-bar');
+  bar.classList.add('visible');
+  bar.classList.toggle('error-bar', !!isError);
+  document.getElementById('status-msg').textContent = msg;
+}
+
+function onStatus(msg) {
+  setStatus(msg, false);
+}
+
+function showError(msg) {
+  setStatus('Error: ' + msg, true);
+  document.getElementById('btn-reset').style.display = '';
+}
+
+function resetUI() {
+  document.getElementById('upload-panel').style.display = '';
+  document.getElementById('placeholder').style.display = '';
+  document.getElementById('brief').classList.remove('visible');
+  document.getElementById('about').classList.add('hidden');
+  document.getElementById('kpi-strip').classList.remove('visible');
+  document.getElementById('status-bar').classList.remove('visible');
+  document.getElementById('btn-reset').style.display = 'none';
+  document.getElementById('btn-export').style.display = 'none';
+  // reset file input
+  const fi = document.getElementById('file-input');
+  fi.value = '';
+}
+
+// ── Render result ──────────────────────────────────────────────────────────
+
+function onResult({ analysis, brief_html }) {
+  // hide status bar
+  document.getElementById('status-bar').classList.remove('visible');
+
+  // populate KPIs
+  const s = analysis.summary;
+  document.getElementById('kpi-invoices').textContent = s.invoice_count.toLocaleString();
+  document.getElementById('kpi-invoices-sub').textContent = s.vendor_count + ' vendors';
+  document.getElementById('kpi-spend').textContent = fmtMoney(s.total_spend);
+  document.getElementById('kpi-period').textContent = s.period;
+  document.getElementById('kpi-props').textContent = s.property_count;
+  document.getElementById('kpi-vendors-sub').textContent = s.vendor_count + ' unique vendors';
+  const aCount = analysis.anomaly_count;
+  const kpiAnom = document.getElementById('kpi-anomalies');
+  kpiAnom.textContent = aCount;
+  kpiAnom.className = 'kpi-value' + (aCount > 0 ? ' warn' : '');
+  document.getElementById('kpi-strip').classList.add('visible');
+
+  // set brief header
+  document.getElementById('brief-title').textContent = 'AP Insight Brief — ' + s.period;
+  document.getElementById('brief-date').textContent = 'Generated ' + new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+
+  // inject Claude HTML
+  const body = document.getElementById('brief-body');
+  body.innerHTML = brief_html;
+
+  // inject trace tables into anomaly cards
+  const cards = body.querySelectorAll('.anomaly-card[data-anomaly-id]');
+  cards.forEach(card => {
+    const idx = parseInt(card.getAttribute('data-anomaly-id'), 10);
+    const anomaly = analysis.anomalies[idx];
+    if (!anomaly || !anomaly.trace || anomaly.trace.length === 0) return;
+
+    const toggleBtn = card.querySelector('.trace-toggle');
+    if (!toggleBtn) return;
+
+    const wrapId = 'trace-' + idx;
+    const wrap = document.createElement('div');
+    wrap.className = 'trace-wrap';
+    wrap.id = wrapId;
+    wrap.innerHTML = buildTraceTable(anomaly);
+
+    toggleBtn.setAttribute('data-trace-id', wrapId);
+    toggleBtn.insertAdjacentElement('afterend', wrap);
+    toggleBtn.onclick = function() { toggleTrace(this); };
+  });
+
+  document.getElementById('brief').classList.add('visible');
+  document.getElementById('about').classList.remove('hidden');
+  document.getElementById('btn-reset').style.display = '';
+  document.getElementById('btn-export').style.display = '';
+}
+
+function buildTraceTable(anomaly) {
+  if (!anomaly.trace || anomaly.trace.length === 0) return '';
+  const rows = anomaly.trace;
+  const cols = Object.keys(rows[0]);
+  const headerCells = cols.map(c => {
+    const isNum = c === 'amount';
+    return `<th${isNum ? ' class="r"' : ''}>${colLabel(c)}</th>`;
+  }).join('');
+  const dataCells = rows.map(row => {
+    const cells = cols.map(c => {
+      const isNum = c === 'amount';
+      return `<td${isNum ? ' class="r"' : ''}>${escHtml(row[c] || '')}</td>`;
+    }).join('');
+    return `<tr>${cells}</tr>`;
+  }).join('');
+
+  const caption = captionFor(anomaly);
+
+  return `<div class="trace-inner"><table class="trace">
+    <thead><tr>${headerCells}</tr></thead>
+    <tbody>${dataCells}</tbody>
+  </table></div>
+  <p class="trace-caption">${caption}</p>`;
+}
+
+function colLabel(c) {
+  const labels = { property: 'Property', vendor: 'Vendor', invoice: 'Invoice #',
+    inv_date: 'Date', account: 'GL Account', description: 'Description', amount: 'Amount', status: 'Status' };
+  return labels[c] || c;
+}
+
+function captionFor(a) {
+  if (a.type === 'spend_spike')
+    return `Source rows: ${a.vendor} · ${a.property} · ${a.spike_month}`;
+  if (a.type === 'duplicate_invoice' || a.type === 'duplicate_amount')
+    return `Source rows: duplicate detection — ${a.vendor}`;
+  if (a.type === 'on_hold')
+    return `Source rows: On Hold invoices — ${a.vendor}`;
+  if (a.type === 'gl_anomaly')
+    return `Source rows: GL anomaly — ${a.vendor}`;
+  return 'Source: Invoice Register';
+}
+
+function escHtml(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+// ── Trace toggle ───────────────────────────────────────────────────────────
+
+function toggleTrace(btn) {
+  const id = btn.getAttribute('data-trace-id');
+  const wrap = document.getElementById(id);
   if (!wrap) return;
   const opening = !wrap.classList.contains('open');
   wrap.classList.toggle('open', opening);
-  el.setAttribute('aria-expanded', String(opening));
+  btn.textContent = opening ? 'Hide source invoices ▴' : 'View source invoices ▾';
 }
-
-document.querySelectorAll('.tref').forEach(el => {
-  el.addEventListener('keydown', e => {
-    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleTrace(el); }
-  });
-});
 </script>
 
 </body>
